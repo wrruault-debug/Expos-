@@ -13,9 +13,10 @@ culturels parisiens.
 ## Démarrer en local
 
 ```bash
-npm install          # installe les dépendances + génère le client Prisma
+cp .env.example .env  # variables d'environnement (URL de la base + clé de session)
+npm install            # installe les dépendances + génère le client Prisma
 npx prisma migrate dev
-npm run db:seed       # peuple la base avec des musées, expos et utilisateurs de démo
+npm run db:seed        # peuple la base avec des musées, expos et utilisateurs de démo
 npm run dev
 ```
 
