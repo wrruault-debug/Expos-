@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  --color-base: #14110f;
+  --color-elevated: #1b1714;
+  --color-card: #221d19;
+  --color-hover: #2b241f;
+  --color-border: #372f28;
+  --color-border-light: #4a4038;
+
+  --color-text: #f2ece2;
+  --color-text-secondary: #b3a696;
+  --color-text-muted: #7d7266;
+
+  --color-accent: #e3a53d;
+  --color-accent-hover: #f2ba57;
+  --color-accent-soft: #e3a53d1a;
+
+  --color-musee: #4f9d8d;
+  --color-musee-soft: #4f9d8d1f;
+  --color-expo: #c1553a;
+  --color-expo-soft: #c1553a1f;
+
+  --color-danger: #d9534f;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+}
+
+@theme inline {
+  --color-base: var(--color-base);
+  --color-elevated: var(--color-elevated);
+  --color-card: var(--color-card);
+  --color-hover: var(--color-hover);
+  --color-border: var(--color-border);
+  --color-border-light: var(--color-border-light);
+
+  --color-text: var(--color-text);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-soft: var(--color-accent-soft);
+
+  --color-musee: var(--color-musee);
+  --color-musee-soft: var(--color-musee-soft);
+  --color-expo: var(--color-expo);
+  --color-expo-soft: var(--color-expo-soft);
+
+  --color-danger: var(--color-danger);
+
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-base);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #14110f;
+}
+
+* {
+  scrollbar-color: var(--color-border-light) var(--color-elevated);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.poster-shadow {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
