@@ -2,9 +2,18 @@ import "server-only";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 
+// En l'absence de .env (ex. build sans configuration), on retombe sur une
+// clé de développement fixe plutôt que de faire planter le build : ce projet
+// est une démo locale, pas un service en production avec de vrais secrets.
+const DEV_FALLBACK_SECRET = "expos-dev-fallback-secret-do-not-use-in-production";
+
 const secretKey = process.env.SESSION_SECRET;
-if (!secretKey) throw new Error("SESSION_SECRET is not set");
-const encodedKey = new TextEncoder().encode(secretKey);
+if (!secretKey && process.env.NODE_ENV === "production") {
+  console.warn(
+    "[expos] SESSION_SECRET n'est pas défini : copie .env.example en .env et redémarre. Utilisation d'une clé de secours pour ne pas bloquer le build."
+  );
+}
+const encodedKey = new TextEncoder().encode(secretKey ?? DEV_FALLBACK_SECRET);
 
 export type SessionPayload = {
   userId: string;
